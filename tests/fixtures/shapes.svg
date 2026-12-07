@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="svgfile" style="position:absolute;height:600px;width:800px" viewBox="0 0 1600 1200">
+  <image id="image0" class="slide" in="0.0" out="12.5" xlink:href="presentation/logo.png" width="1600" height="1200" x="0" y="0" style="visibility:hidden"/>
+  <image id="image1" class="slide" in="12.5" out="80.0" xlink:href="presentation/abc123-1/slide-1.png" width="1600" height="900" x="0" y="150" style="visibility:hidden" text="presentation/abc123-1/textfiles/slide-1.txt"/>
+  <g class="canvas" id="canvas1" image="image1" display="none">
+    <g id="image1-draw1" class="shape" timestamp="20.1" undo="-1" shape="shape-a" style="stroke:#ff0000;visibility:hidden;fill:none">
+      <path d="M10 10 L 20 20"/>
+    </g>
+    <g id="image1-draw2" class="shape" timestamp="21.0" undo="-1" shape="shape-a" style="stroke:#ff0000;visibility:hidden;fill:none">
+      <path d="M10 10 L 40 40"/>
+    </g>
+    <g id="image1-draw3" class="shape" timestamp="25.0" undo="30.0" shape="shape-b" style="visibility:hidden">
+      <rect x="100" y="100" width="50" height="50"/>
+    </g>
+  </g>
+  <image id="image2" class="slide" in="80.0" out="95.0" xlink:href="presentation/deskshare.png" width="1280" height="720" x="0" y="0" style="visibility:hidden"/>
+  <image id="image3" class="slide" in="95.0" out="120.0" xlink:href="presentation/abc123-1/slide-2.png" width="1600" height="900" x="0" y="150" style="visibility:hidden"/>
+</svg>

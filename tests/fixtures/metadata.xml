@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recording>
+  <id>183f0bf3a0982a127bdb8161e0c44eb696b3e75c-1700000000000</id>
+  <state>published</state>
+  <published>true</published>
+  <start_time>1700000000000</start_time>
+  <end_time>1700000120000</end_time>
+  <meta>
+    <isBreakout>false</isBreakout>
+    <meetingName>Linear Algebra – Week 3</meetingName>
+    <meetingId>183f0bf3a0982a127bdb8161e0c44eb696b3e75c-1700000000000</meetingId>
+  </meta>
+  <meeting id="183f0bf3a0982a127bdb8161e0c44eb696b3e75c-1700000000000" externalId="room" name="Fallback Name" breakout="false"/>
+  <playback>
+    <format>presentation</format>
+    <link>https://bbb.example.com/playback/presentation/2.3/183f0bf3a0982a127bdb8161e0c44eb696b3e75c-1700000000000</link>
+    <processing_time>12345</processing_time>
+    <duration>120000</duration>
+  </playback>
+</recording>

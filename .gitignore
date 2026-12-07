@@ -1,0 +1,8 @@
+node_modules
+.output
+.wxt
+web-ext.config.ts
+*.log
+.DS_Store
+e2e/.www
+e2e/out

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<popcorn>
+  <chattimeline in="15.2" direction="down" name="Alice" message="Hello everyone" target="chat" senderId="w_1"/>
+  <chattimeline in="18.0" direction="down" name="Bob" message="Slides: &lt;a href=&quot;https://example.com&quot; rel=&quot;nofollow&quot;&gt;&lt;u&gt;https://example.com&lt;/u&gt;&lt;/a&gt;" target="chat"/>
+  <chattimeline in="16.0" direction="down" name="Carol" message="Fish &amp;amp; chips" target="chat" out="50.0"/>
+  <chattimeline in="17.0" direction="down" name="" message="   " target="chat"/>
+  <chattimeline in="17.5" direction="down" name="Dan" message="note" target="presentation"/>
+</popcorn>
