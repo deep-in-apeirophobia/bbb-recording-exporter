@@ -28,6 +28,9 @@ jobs:
         with:
           name: extension-chrome
           path: .output/*-chrome.zip
+          # .output is a hidden dir; upload the zip as-is instead of zipping it again.
+          include-hidden-files: true
+          archive: false
           if-no-files-found: error
 
   e2e:

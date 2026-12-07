@@ -8,10 +8,13 @@ ID=183f0bf3a0982a127bdb8161e0c44eb696b3e75c-1700000000000
 R="$ROOT/presentation/$ID"
 # ImageMagick 7 ships `magick`; Ubuntu's IM6 only has `convert`.
 IM=$(command -v magick || command -v convert)
+# Some ImageMagick builds have no default font; point at any sans font fontconfig knows.
+FONT_ARGS=()
+if FONT=$(fc-match -f '%{file}' sans 2>/dev/null) && [ -f "$FONT" ]; then FONT_ARGS=(-font "$FONT"); fi
 mkdir -p "$R/presentation/pres1" "$R/video" "$R/deskshare"
 cd "$R"
 for i in 1 2; do
-  "$IM" -size 1600x900 xc:white -fill '#4f46e5' -draw "rectangle 0,0 1600,140" \
+  "$IM" -size 1600x900 xc:white "${FONT_ARGS[@]}" -fill '#4f46e5' -draw "rectangle 0,0 1600,140" \
     -fill black -pointsize 90 -draw "text 120,450 'Slide $i: Eigenvalues'" \
     -pointsize 50 -draw "text 120,600 'Bullet point A   Bullet point B'" "presentation/pres1/slide-$i.png"
 done
