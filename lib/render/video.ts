@@ -3,7 +3,6 @@ import {
   Input,
   UrlSource,
   VideoSampleSink,
-  type InputAudioTrack,
   type InputVideoTrack,
   type VideoSample,
 } from 'mediabunny';
@@ -20,16 +19,6 @@ export async function decodableVideoTrack(input: Input): Promise<InputVideoTrack
   if (!track) return null;
   if (!(await track.canDecode())) {
     console.warn('Video track cannot be decoded by this browser', await track.getCodec());
-    return null;
-  }
-  return track;
-}
-
-export async function decodableAudioTrack(input: Input): Promise<InputAudioTrack | null> {
-  const track = await input.getPrimaryAudioTrack();
-  if (!track) return null;
-  if (!(await track.canDecode())) {
-    console.warn('Audio track cannot be decoded by this browser', await track.getCodec());
     return null;
   }
   return track;
@@ -52,11 +41,21 @@ export class SequentialFrameReader {
   private done = false;
   private lastT = -Infinity;
 
-  constructor(track: InputVideoTrack) {
+  /**
+   * @param tolerance A frame starting up to this many seconds after t counts as
+   *   showing at t. Use half the output frame duration to pick the *nearest*
+   *   frame; otherwise container timestamp rounding (WebM stores ms, so frame 1
+   *   of a 15 fps video is at 0.067 > 1/15) makes the output skip and repeat frames.
+   */
+  constructor(
+    track: InputVideoTrack,
+    private readonly tolerance = 0,
+  ) {
     this.sink = new VideoSampleSink(track);
   }
 
   async frameAt(t: number): Promise<VideoSample | null> {
+    t += this.tolerance;
     if (!this.iter || t < this.lastT || t - this.lastT > SEEK_FORWARD_THRESHOLD) {
       await this.reset();
       this.iter = this.sink.samples(t);

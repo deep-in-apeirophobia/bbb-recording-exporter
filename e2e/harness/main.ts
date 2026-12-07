@@ -30,6 +30,8 @@ Object.assign(window, {
     return {
       b64: await toBase64(res.blob!),
       mimeType: res.mimeType,
+      audioCopied: res.audioCopied,
+      encodedFrames: res.encodedFrames,
       warnings,
       ms: Math.round(performance.now() - started),
     };
@@ -39,7 +41,7 @@ Object.assign(window, {
     const recording = await loadRecording(location_);
     const c = await Compositor.create(recording, { ...DEFAULT_OPTIONS, ...overrides }, fetchFn);
     const canvas = document.getElementById('c') as HTMLCanvasElement;
-    await c.draw(canvas.getContext('2d')!, t);
+    await c.render(canvas.getContext('2d')!, t);
     await c.dispose();
     return canvas.toDataURL('image/png');
   },

@@ -279,7 +279,7 @@ function Preview({ recording, options }: { recording: Recording; options: Export
     const timer = setTimeout(() => {
       drawQueue.current = drawQueue.current.then(async () => {
         if (stale) return;
-        await compositor.draw(ctx, time).catch((err) => console.warn('Preview failed', err));
+        await compositor.render(ctx, time).catch((err) => console.warn('Preview failed', err));
       });
     }, 50);
     return () => {

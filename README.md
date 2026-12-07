@@ -83,11 +83,23 @@ popup ──(recording URL)──▶ export page
                                                        muxed by Mediabunny to MP4/WebM
 ```
 
-The exporter computes a cheap "state key" for each frame and encodes a new
-frame only when the key changes. A still frame is re-emitted at most once per
-second. For slides-only exports this makes rendering much faster than realtime
-and keeps files small. When webcam or screen-share video is visible, every frame
-is rendered.
+What gets re-encoded, and what doesn't:
+
+- **Audio is copied, not re-encoded.** BBB records Opus, which MP4 and WebM can
+  both hold, so the compressed packets go straight into the output. The audio
+  is only decoded and re-encoded if the container can't take the source codec.
+- **Video is variable frame rate.** Each frame has a cheap "state key" (slide,
+  viewBox, visible shapes, cursor, chat, plus the *source* timestamp of any
+  webcam or screen-share frame). A frame is encoded only when its key changes,
+  and a still frame is re-emitted at most every 5 s. A slides-only lecture
+  encodes a few frames per slide change. A webcam or screen share is never
+  encoded at more than its own frame rate, whatever output fps you choose.
+- **Incremental drawing.** When only the webcam changed, the exporter repaints
+  just the webcam box instead of the whole frame. The e2e test checks this
+  against a full redraw with PSNR.
+
+The composited picture (slides + webcam + chat) doesn't exist in the source
+files, so the video track itself always has to be encoded.
 
 ### BBB files used (under `/presentation/<recordingId>/`)
 
