@@ -31,5 +31,6 @@
     "vite": "8.4.1",
     "vitest": "5.1.2",
     "wxt": "0.21.5"
-  }
+  },
+  "packageManager": "pnpm@11.18.0"
 }

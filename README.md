@@ -17,6 +17,15 @@ Everything runs in the browser with WebCodecs (via
 uploaded. Output is MP4 (H.264) or WebM (VP9). Chrome writes the file straight
 to disk, so long lectures don't have to fit in memory.
 
+## Install
+
+Download the latest `bbb-recording-exporter-*-chrome.zip` from
+[Releases](../../releases) (or the `extension-chrome` artifact of a CI run), then:
+
+1. Unzip it to a folder you'll keep.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+
 ## Usage
 
 1. Open a recording, e.g. `https://bbb.example.com/playback/presentation/2.3/<id>`.
@@ -43,6 +52,16 @@ pnpm e2e          # renders a synthetic recording in headless Chromium
 fixture, plus a Chromium. Set `CHROME_PATH` if Playwright can't find one. It
 writes preview PNGs and exported videos to `e2e/out/`; look at them after you
 change rendering.
+
+## CI and releases
+
+- `.github/workflows/ci.yml` runs on pushes to `main` and on PRs. It
+  typechecks, runs the unit tests, builds the zip (uploaded as the
+  `extension-chrome` artifact) and runs the e2e render in Google Chrome. The
+  e2e previews and videos are uploaded as the `e2e-output` artifact.
+- `.github/workflows/release.yml` runs on `v*` tags. It builds the zip and
+  attaches it to a GitHub release. Bump `version` in `package.json` first; the
+  tag must match it (`v0.1.0`).
 
 ## How it works
 
